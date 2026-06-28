@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A premium, modern, mobile-first weather dashboard with live forecasts, elegant charts, and responsive design."
+    />
+    <meta name="theme-color" content="#2563EB" />
+    <title>Nova Weather Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+    <div class="background-orb orb-three"></div>
+
+    <header class="topbar glass-card">
+      <a class="brand" href="#">
+        <span class="brand-mark">☁</span>
+        <span>Nova Weather</span>
+      </a>
+      <nav class="topbar-actions" aria-label="Primary">
+        <button class="icon-button" id="location-btn" aria-label="Use current location">📍</button>
+        <button class="icon-button" id="theme-btn" aria-label="Toggle theme">🌙</button>
+        <button class="icon-button" aria-label="Notifications">🔔</button>
+        <div class="avatar">AB</div>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="hero glass-card reveal">
+        <div class="hero-copy">
+          <p class="eyebrow" id="greeting">Good morning</p>
+          <h1 id="hero-city">Loading location…</h1>
+          <div class="hero-temp-row">
+            <div class="temp-main" id="hero-temp">--°</div>
+            <div class="hero-condition">
+              <div class="condition-icon" id="hero-icon">☀️</div>
+              <div>
+                <p id="hero-condition">Clear sky</p>
+                <p class="small-muted" id="hero-date">--</p>
+              </div>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <span>Feels like <strong id="feels-like">--°</strong></span>
+            <span class="dot"></span>
+            <span>Humidity <strong id="hero-humidity">--%</strong></span>
+            <span class="dot"></span>
+            <span>Wind <strong id="hero-wind">-- km/h</strong></span>
+          </div>
+          <div class="hero-actions">
+            <button class="gradient-btn" id="refresh-btn">Refresh forecast</button>
+            <button class="ghost-btn" id="voice-btn">🎤 Voice search</button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="weather-illustration">
+            <div class="sun"></div>
+            <div class="cloud cloud-a"></div>
+            <div class="cloud cloud-b"></div>
+            <div class="rain"></div>
+          </div>
+          <div class="hero-badges">
+            <div class="badge-card">
+              <span>UV</span>
+              <strong id="hero-uv">--</strong>
+            </div>
+            <div class="badge-card">
+              <span>Pressure</span>
+              <strong id="hero-pressure">--</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-panel reveal">
+        <label class="search-box" for="city-search">
+          <span class="search-icon">🔎</span>
+          <input
+            type="text"
+            id="city-search"
+            placeholder="Search for a city"
+            autocomplete="off"
+            aria-label="Search city"
+          />
+          <button class="search-voice-btn" id="voice-search-btn" aria-label="Voice search">🎤</button>
+        </label>
+        <div class="suggestions" id="suggestions" role="listbox"></div>
+      </section>
+
+      <section class="favorites reveal">
+        <div class="section-heading">
+          <h2>Favorite cities</h2>
+          <p>Quick checks for places you love.</p>
+        </div>
+        <div class="chip-row" id="favorite-cities"></div>
+      </section>
+
+      <section class="cards-grid reveal" aria-label="Weather metrics">
+        <article class="metric-card glass-card">
+          <div class="card-top">
+            <span>🌡️ Temperature</span>
+            <span class="pill success">Live</span>
+          </div>
+          <div class="metric-value" id="metric-temp">--</div>
+          <p class="metric-foot">Current air temperature</p>
+        </article>
+        <article class="metric-card glass-card">
+          <div class="card-top">
+            <span>💧 Humidity</span>
+            <span class="pill info">Moisture</span>
+          </div>
+          <div class="metric-value" id="metric-humidity">--</div>
+          <p class="metric-foot">Relative humidity</p>
+        </article>
+        <article class="metric-card glass-card">
+          <div class="card-top">
+            <span>💨 Wind</span>
+            <span class="pill accent">Breeze</span>
+          </div>
+          <div class="metric-value" id="metric-wind">--</div>
+          <p class="metric-foot">Average wind speed</p>
+        </article>
+        <article class="metric-card glass-card">
+          <div class="card-top">
+            <span>🧭 Pressure</span>
+            <span class="pill">Pressure</span>
+          </div>
+          <div class="metric-value" id="metric-pressure">--</div>
+          <p class="metric-foot">Sea level pressure</p>
+        </article>
+        <article class="metric-card glass-card">
+          <div class="card-top">
+            <span>☀️ UV Index</span>
+            <span class="pill warning">Skin</span>
+          </div>
+          <div class="metric-value" id="metric-uv">--</div>
+          <p class="metric-foot">Sun exposure level</p>
+        </article>
+        <article class="metric-card glass-card">
+          <div class="card-top">
+            <span>👁️ Visibility</span>
+            <span class="pill">Clear</span>
+          </div>
+          <div class="metric-value" id="metric-visibility">--</div>
+          <p class="metric-foot">Horizontal visibility</p>
+        </article>
+        <article class="metric-card glass-card">
+          <div class="card-top">
+            <span>🌅 Sunrise / Sunset</span>
+            <span class="pill">Daily</span>
+          </div>
+          <div class="metric-value small" id="metric-sun">-- / --</div>
+          <p class="metric-foot">Daylight rhythm</p>
+        </article>
+        <article class="metric-card glass-card">
+          <div class="card-top">
+            <span>🌫️ Air Quality</span>
+            <span class="pill success">Healthy</span>
+          </div>
+          <div class="metric-value" id="metric-air">--</div>
+          <p class="metric-foot">Air quality score</p>
+        </article>
+      </section>
+
+      <section class="forecast-panel reveal">
+        <div class="section-heading">
+          <h2>7-day forecast</h2>
+          <p>Balanced outlook for the coming week.</p>
+        </div>
+        <div class="forecast-row" id="forecast-days"></div>
+      </section>
+
+      <section class="timeline-panel reveal">
+        <div class="section-heading">
+          <h2>Hourly timeline</h2>
+          <p>Rain and temperature shifts across the day.</p>
+        </div>
+        <div class="hourly-carousel" id="hourly-list"></div>
+      </section>
+
+      <section class="charts-panel reveal">
+        <div class="section-heading">
+          <h2>Live trend graph</h2>
+          <p>Temperature, humidity, and wind changes over the day.</p>
+        </div>
+        <div class="charts-grid">
+          <article class="chart-card glass-card">
+            <h3>Temperature</h3>
+            <svg id="temp-chart" viewBox="0 0 320 180" role="img" aria-label="Temperature trend chart"></svg>
+          </article>
+          <article class="chart-card glass-card">
+            <h3>Humidity</h3>
+            <svg id="humidity-chart" viewBox="0 0 320 180" role="img" aria-label="Humidity trend chart"></svg>
+          </article>
+          <article class="chart-card glass-card">
+            <h3>Wind speed</h3>
+            <svg id="wind-chart" viewBox="0 0 320 180" role="img" aria-label="Wind speed trend chart"></svg>
+          </article>
+        </div>
+      </section>
+
+      <section class="insights-grid reveal">
+        <article class="glass-card map-card">
+          <div class="section-heading">
+            <h2>Weather map</h2>
+            <p>Current route conditions around your location.</p>
+          </div>
+          <div class="map-illustration" id="map-illustration">
+            <div class="map-glow"></div>
+            <div class="map-dot"></div>
+          </div>
+        </article>
+        <article class="glass-card sidebar-card">
+          <div class="section-heading">
+            <h2>Recent searches</h2>
+            <p>Stay in sync with your latest lookups.</p>
+          </div>
+          <ul class="history-list" id="recent-searches"></ul>
+        </article>
+      </section>
+    </main>
+
+    <div class="status-banner" id="status-banner" hidden></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
